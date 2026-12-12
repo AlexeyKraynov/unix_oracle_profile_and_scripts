@@ -8,53 +8,53 @@
 <img src="https://shields.io" alt="Shell"/>
 <img src="https://shields.io" alt="Python"/>
 
-# ??? Unix & Oracle DBA Profile & Diagnostic Scripts
+# 🛠️ Unix & Oracle DBA Profile & Diagnostic Scripts
 
 **A lightweight, zero-dependency, cross-platform environment loader and diagnostic toolkit built for Oracle DBAs working across Linux, Solaris, and IBM AIX.**
 
-[Features](#-key-features) � [Repository Structure](#-repository-structure) � [Quick Start](#-quick-start) � [Aliases & Environment](#-environment--aliases-kra_add_envsh) � [Log Analyzers](#-diagnostic-log-analyzers)
+[Features](#-key-features) • [Repository Structure](#-repository-structure) • [Quick Start](#-quick-start) • [Aliases & Environment](#-environment--aliases-kra_add_envsh) • [Log Analyzers](#-diagnostic-log-analyzers)
 
 </div>
 
 ---
 
-## ?? Overview
+## 📖 Overview
 
-When managing heterogeneous enterprise Oracle environments�often under shared `oracle` OS accounts�modifying global `.bash_profile` or `.profile` files is frequently discouraged or overwritten. 
+When managing heterogeneous enterprise Oracle environments—often under shared `oracle` OS accounts—modifying global `.bash_profile` or `.profile` files is frequently discouraged or overwritten. 
 
 **`unix_oracle_profile_and_scripts`** solves this by providing a **single-command, non-intrusive session initializer** (`kra_add_env.sh`) paired with portable diagnostic tools inside `~/KRAYNOV`. It automatically detects the underlying OS, resolves Oracle ADR / Grid Infrastructure paths on the fly, sets up smart aliases, and gives you instant CLI visibility into database and listener health.
 
 ---
 
-## ? Key Features
+## ✨ Key Features
 
-* ?? **True Cross-Platform Compatibility:** Written in strict POSIX `sh` with automatic OS detection (`Linux`, `SunOS` / Solaris, and `AIX`), handling OS-specific utility quirks (`nawk`, `/usr/xpg4/bin`, `/usr/sbin`, `svmon`, `errpt`, etc.).
-* ? **Non-Intrusive Session Loading:** Activated via `. ~/kra_add_env.sh` without touching system profiles. Appends `~/KRAYNOV` to the **end** of `$PATH` so native Oracle and OS binaries are never shadowed.
-* ?? **Auto-Discovery of Oracle & Grid Paths:** Automatically locates `alert_<SID>.log`, `listener.log`, and `+ASM` alert logs via SQL*Plus (`v$diag_info`), `lsnrctl`, `adrci`, and `/etc/oratab`�even when instances are down.
-* ??? **Smart Dynamic Prompt (`PS1`):** Displays a concise OS tag, version (up to 5 chars), user, host, and full working directory:
+* 🌍 **True Cross-Platform Compatibility:** Written in strict POSIX `sh` with automatic OS detection (`Linux`, `SunOS` / Solaris, and `AIX`), handling OS-specific utility quirks (`nawk`, `/usr/xpg4/bin`, `/usr/sbin`, `svmon`, `errpt`, etc.).
+* ⚡ **Non-Intrusive Session Loading:** Activated via `. ~/kra_add_env.sh` without touching system profiles. Appends `~/KRAYNOV` to the **end** of `$PATH` so native Oracle and OS binaries are never shadowed.
+* 🔍 **Auto-Discovery of Oracle & Grid Paths:** Automatically locates `alert_<SID>.log`, `listener.log`, and `+ASM` alert logs via SQL*Plus (`v$diag_info`), `lsnrctl`, `adrci`, and `/etc/oratab`—even when instances are down.
+* 🏷️ **Smart Dynamic Prompt (`PS1`):** Displays a concise OS tag, version (up to 5 chars), user, host, and full working directory:
   ```text
   [LIN 7.9] oracle@oradesk224:/home/oracle/KRAYNOV$
   [SOL 5.11] oracle@db-solaris:/export/home/oracle$
   [AIX 7.2] oracle@db-aix:/home/oracle$
   ```
-* ?? **Zero-Dependency Log Analyzers:** Embedded Python (compatible with both **Python 2.7** and **Python 3.x**) parses alert and listener logs in milliseconds, extracting exact Release Updates (e.g., `19.28.0.0.0`), error timelines, connection spikes, and top client IPs.
+* 📊 **Zero-Dependency Log Analyzers:** Embedded Python (compatible with both **Python 2.7** and **Python 3.x**) parses alert and listener logs in milliseconds, extracting exact Release Updates (e.g., `19.28.0.0.0`), error timelines, connection spikes, and top client IPs.
 
 ---
 
-## ?? Repository Structure
+## 📂 Repository Structure
 
 ```text
 ~/
-+-- kra_add_env.sh               # Main cross-platform environment & alias loader
-+-- KRAYNOV/                     # Custom scripts folder (auto-added to end of $PATH)
-    +-- check_alert.sh           # Oracle Database Alert Log tail analyzer
-    +-- check_listener.sh        # Oracle TNS Listener Log tail analyzer
-    +-- ora_logon.sql            # (Optional) Custom SQL*Plus session formatting script
+├── kra_add_env.sh               # Main cross-platform environment & alias loader
+└── KRAYNOV/                     # Custom scripts folder (auto-added to end of $PATH)
+    ├── check_alert.sh           # Oracle Database Alert Log tail analyzer
+    ├── check_listener.sh        # Oracle TNS Listener Log tail analyzer
+    └── ora_logon.sql            # (Optional) Custom SQL*Plus session formatting script
 ```
 
 ---
 
-## ?? Quick Start
+## 🚀 Quick Start
 
 ### 1. Clone into the `oracle` user's home directory
 ```bash
@@ -78,7 +78,7 @@ rm -rf tmp_repo
 
 ---
 
-## ?? Environment & Aliases (`kra_add_env.sh`)
+## ⚙️ Environment & Aliases (`kra_add_env.sh`)
 
 ### Dynamic Oracle & Grid Aliases
 
@@ -107,9 +107,9 @@ rm -rf tmp_repo
 
 ---
 
-## ?? Diagnostic Log Analyzers
+## 📊 Diagnostic Log Analyzers
 
-### 1. `check_alert.sh` � Database Alert Log Analyzer
+### 1. `check_alert.sh` — Database Alert Log Analyzer
 Scans the tail of `alert_<SID>.log`, identifies the exact Oracle Database version and **Release Update (RU)** (via `v$instance.version_full`, `dba_registry_sqlpatch`, `alert.log` headers, or `opatch`), and aggregates all `ORA-` and `TNS-` errors with timestamps and duration.
 
 ```bash
@@ -138,7 +138,7 @@ ORA-00700      | 1        | 2026-12-11 18:03:20   | 2026-12-11 18:03:20   | 0d 0
 
 ---
 
-### 2. `check_listener.sh` � TNS Listener Log Analyzer
+### 2. `check_listener.sh` — TNS Listener Log Analyzer
 Analyzes `listener.log` (supporting both ADR ISO-8601 and classic `DD-MON-YYYY` timestamps) to summarize connection volume, refused sessions, `TNS-`/`ORA-` errors, top connecting client IPs, and top requested service names.
 
 ```bash
