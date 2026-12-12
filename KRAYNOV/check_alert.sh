@@ -1,5 +1,11 @@
 #!/bin/bash
 
+# ==============================================================================
+# Author:      Alexey Kraynov
+# Repository:  https://github.com/AlexeyKraynov/unix_oracle_profile_and_scripts
+# Description: Cross-platform Oracle DBA environment loader and aliases
+# ==============================================================================
+
 # Usage: ./check_alert.sh [num_lines]
 # Example: ./check_alert.sh 5000 (defaults to 3000)
 

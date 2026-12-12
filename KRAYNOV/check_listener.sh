@@ -1,5 +1,11 @@
 #!/bin/bash
 
+# ==============================================================================
+# Author:      Alexey Kraynov
+# Repository:  https://github.com/AlexeyKraynov/unix_oracle_profile_and_scripts
+# Description: Cross-platform Oracle DBA environment loader and aliases
+# ==============================================================================
+
 # Usage: ./check_listener.sh [num_lines] [listener_name]
 # Example: ./check_listener.sh 5000 LISTENER (defaults to 3000 lines, LISTENER)
 

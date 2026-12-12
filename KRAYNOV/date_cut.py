@@ -1,5 +1,11 @@
-# 2026.12.02 Akra and ai.croc.ru vibe coded python alert.log date periad cut and anal script
+# 2026.12.02 Akra and google vibe coded python alert.log date periad cut and anal script
 # see last rows for file path and period parameters
+
+# ==============================================================================
+# Author:      Alexey Kraynov
+# Repository:  https://github.com/AlexeyKraynov/unix_oracle_profile_and_scripts
+# Description: Cross-platform Oracle DBA environment loader and aliases
+# ==============================================================================
 
 
 import datetime

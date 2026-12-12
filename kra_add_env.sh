@@ -273,3 +273,11 @@ export PS1
 
 unset AWK_CMD HOST_PROMPT USER_PROMPT
 echo "Environment ($KRA_OS_TAG) loaded. Scripts dir: $KRA_DIR"
+
+
+
+# ==============================================================================
+# Author:      Alexey Kraynov
+# Repository:  https://github.com/AlexeyKraynov/unix_oracle_profile_and_scripts
+# Description: Cross-platform Oracle DBA environment loader and aliases
+# ==============================================================================
