@@ -1,10 +1,13 @@
-# 2026.12.02 Akra and google vibe coded python alert.log date periad cut and anal script
-# see last rows for file path and period parameters
-
 # ==============================================================================
 # Author:      Alexey Kraynov
 # Repository:  https://github.com/AlexeyKraynov/unix_oracle_profile_and_scripts
-# Description: Script for python cutting of Oracle DB alert.log  (parameters for file and dates period is in last 5 lines of this script)
+# Description: Python script for python cutting of Oracle DB alert.log  (parameters for file and dates period is in last 5 lines of this script)
+# Usage: 
+#              Edit input_filename = alert_db1_100k.log  in the end of this script
+#              Edit start = '2026-11-25 00:00:00'
+#              Edit end =   '2026-11-25 23:59:59'
+# 
+#              python date_cut.py
 # ==============================================================================
 
 
