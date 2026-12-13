@@ -7,8 +7,10 @@
 # ==============================================================================
 # Author:      Alexey Kraynov
 # Repository:  https://github.com/AlexeyKraynov/unix_oracle_profile_and_scripts
-#  Description: Zero-dependency Linux syslog (/var/log/messages) and wtmp analyzer
+# Description: Zero-dependency Linux syslog (/var/log/messages) and wtmp analyzer
 #              reporting boot history, reboot causes command line utility
+#              
+#              Root may be needed for /var/log/messages and wtmp
 # ==============================================================================
 
 

@@ -4,7 +4,7 @@
 # ==============================================================================
 # Author:      Alexey Kraynov
 # Repository:  https://github.com/AlexeyKraynov/unix_oracle_profile_and_scripts
-# Description: Script for python cutting of Oracle alert.log db (parameters for file and dates period is in last 5 lines of script)
+# Description: Script for python cutting of Oracle DB alert.log  (parameters for file and dates period is in last 5 lines of this script)
 # ==============================================================================
 
 
