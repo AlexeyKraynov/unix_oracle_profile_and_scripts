@@ -1,5 +1,13 @@
 #!/bin/bash
 
+# ==============================================================================
+# Author:      Alexey Kraynov
+# Repository:  https://github.com/AlexeyKraynov/unix_oracle_profile_and_scripts
+#  Description: Zero-dependency Linux syslog (/var/log/messages) and wtmp analyzer
+#              reporting boot history, reboot causes, and top critical OS errors. Result is saved in HTML file /home/oracle/BUNDLE_Logs/LINUX_AUDIT_oradesk224_2026-12-13_145535.html
+# ==============================================================================
+
+
 HOST=$(hostname)
 DATE_STR=$(date '+%Y-%m-%d_%H%M%S')
 OUT_DIR="/home/oracle/BUNDLE_Logs"

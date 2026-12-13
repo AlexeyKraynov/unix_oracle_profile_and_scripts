@@ -3,7 +3,7 @@
 # ==============================================================================
 # Author:      Alexey Kraynov
 # Repository:  https://github.com/AlexeyKraynov/unix_oracle_profile_and_scripts
-# Description: Cross-platform Oracle DBA environment loader and aliases
+# Description: check_alert.sh is analyzing Oracle listener log last 5000 or more line if $LSNR_NAME and $LSNR_LOG is assigned (use kra_add_env.sh for assigning it)
 # ==============================================================================
 
 # Usage: ./check_listener.sh [num_lines] [listener_name]

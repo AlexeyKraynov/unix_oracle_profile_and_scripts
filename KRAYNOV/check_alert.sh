@@ -3,7 +3,7 @@
 # ==============================================================================
 # Author:      Alexey Kraynov
 # Repository:  https://github.com/AlexeyKraynov/unix_oracle_profile_and_scripts
-# Description: Cross-platform Oracle DBA environment loader and aliases
+# Description: check_alert.sh is analyzing Oracle Database alert log last 5000 or more line if $ORA_ALERT_LOG is assigned (use kra_add_env.sh for assigning it)
 # ==============================================================================
 
 # Usage: ./check_alert.sh [num_lines]

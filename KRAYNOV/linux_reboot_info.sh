@@ -3,10 +3,12 @@
 # Usage: ./check_oslog.sh [num_lines]
 # Example: ./check_oslog.sh 5000 (defaults to 3000)
 
+
 # ==============================================================================
 # Author:      Alexey Kraynov
 # Repository:  https://github.com/AlexeyKraynov/unix_oracle_profile_and_scripts
-# Description: Cross-platform Oracle DBA environment loader and aliases
+#  Description: Zero-dependency Linux syslog (/var/log/messages) and wtmp analyzer
+#              reporting boot history, reboot causes command line utility
 # ==============================================================================
 
 

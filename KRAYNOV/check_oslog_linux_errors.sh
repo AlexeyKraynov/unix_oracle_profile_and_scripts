@@ -3,7 +3,12 @@
 # Usage: ./check_oslog_linux_errors.sh [num_lines]
 # Example: ./check_oslog_linux_errors.sh 5000 (defaults to 3000)
 
-# Linux vibe coded google promted
+# ==============================================================================
+# Author:      Alexey Kraynov
+# Repository:  https://github.com/AlexeyKraynov/unix_oracle_profile_and_scripts
+# Description: Cross-platform Oracle DBA environment loader and aliases
+# ==============================================================================
+
 
 TAIL_LINES=${1:-3000}
 
