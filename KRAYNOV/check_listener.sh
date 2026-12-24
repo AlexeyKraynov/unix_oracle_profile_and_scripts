@@ -2,8 +2,8 @@
 
 # ==============================================================================
 # Author:      Alexey Kraynov
-# Repository:  https://github.com/AlexeyKraynov/unix_oracle_profile_and_scripts
-# Description: check_alert.sh is analyzing Oracle listener log last 5000 or more line if $LSNR_NAME and $LSNR_LOG is assigned (use kra_add_env.sh for assigning it)
+# Repository:  https://github.com
+# Description: check_listener.sh is analyzing Oracle listener log last 3000 or more line if $LSNR_NAME and $LSNR_LOG is assigned (use kra_add_env.sh for assigning it)
 # ==============================================================================
 
 # Usage: ./check_listener.sh [num_lines] [listener_name]
@@ -173,6 +173,16 @@ f_str = first_date.strftime("%Y-%m-%d %H:%M:%S") if first_date else "N/A"
 l_str = last_date.strftime("%Y-%m-%d %H:%M:%S") if last_date else "N/A"
 total_err_count = sum(v["count"] for v in error_stats.values())
 
+rate_str = "N/A"
+if first_date and last_date:
+    total_sec = (last_date - first_date).total_seconds()
+    if total_sec > 0:
+        cps = connect_count / total_sec
+        cpm = cps * 60.0
+        rate_str = "{0:.2f} conn/sec ({1:.1f} conn/min)".format(cps, cpm)
+    else:
+        rate_str = "{0} conn (span < 1 sec)".format(connect_count)
+
 print("=" * 120)
 print("ORACLE LISTENER LOG TAIL ANALYSIS | Run Date: {0}".format(run_time))
 print("=" * 120)
@@ -182,7 +192,7 @@ print("LSNR Version:    {0}".format(lsnr_ver))
 print("Listener Log:    {0}".format(log_path))
 print("Analyzed Lines:  {0} (requested tail: {1})".format(actual_lines, requested_lines))
 print("Date Range:      {0}  --->  {1}  (Span: {2})".format(f_str, l_str, get_diff(first_date, last_date)))
-print("Connections:     {0} establish events | {1} refused/failed attempts".format(connect_count, refused_count))
+print("Connections:     {0} establish events | {1} refused/failed attempts | Rate: {2}".format(connect_count, refused_count, rate_str))
 print("Errors Summary:  {0} total occurrences across {1} unique error codes".format(total_err_count, len(error_stats)))
 print("=" * 120)
 
@@ -213,5 +223,4 @@ if top_hosts or top_services:
 print("=" * 120)
 '
 
-tail -n "$TAIL_LINES" "$LSNR_LOG" | "$PY_BIN" -c "$PY_CODE" "$LSNR_LOG" "$TAIL_LINES" "$HOSTNAME_STR" "$OS_STR ($KERNEL_STR)" "$LSNR_NAME" "$LSNR_VER" "$LSNR_UPTIME"
-
+tail -n "$TAIL_LINES" "$LSNR_LOG" | PYTHONIOENCODING=utf-8:replace "$PY_BIN" -c "$PY_CODE" "$LSNR_LOG" "$TAIL_LINES" "$HOSTNAME_STR" "$OS_STR ($KERNEL_STR)" "$LSNR_NAME" "$LSNR_VER" "$LSNR_UPTIME"

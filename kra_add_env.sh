@@ -3,6 +3,7 @@
 # Usage: . ~/kra_add_env.sh [LISTENER_NAME]
 
 # 2018.01.09 AKraynov Linux .bash_profile added aliases and env
+# 2026.12.22 Akraynov fixing ORACLE_SID in PS1
 # Assuming ORACLE_SID and ORACLE_HOME is already set
 
 # Must be unset if using expdp impdp:
@@ -228,8 +229,6 @@ else
     alias sqa='en; sqlplus "/ as sysdba" @"${HOME}/ora_logon.sql"'
 fi
 
-
-
 # ==============================================================================
 # 004. SET +x ON *.sh SCRIPTS AND ADD ~/KRAYNOV TO THE END OF $PATH
 # ==============================================================================
@@ -251,33 +250,16 @@ else
     echo "Warning: Directory $KRA_DIR does not exist."
 fi
 
-
-
-
-
-
 # ==============================================================================
-# 005. UPDATE SHELL PROMPT (OS SHORT + VERSION + FULL PATH)
+# 005. UPDATE SHELL PROMPT (WITH OS TAG, ORACLE_SID AND FULL PATH)
 # ==============================================================================
-HOST_PROMPT=$(hostname -s 2>/dev/null || hostname | cut -d. -f1)
-USER_PROMPT=$(id -un 2>/dev/null || whoami)
-
 if [ -n "$BASH_VERSION" ]; then
-    # \w shows full path (with ~ for HOME); use $PWD instead of \w if you never want ~
-    PS1="[$KRA_OS_TAG] ${USER_PROMPT}@${HOST_PROMPT}:\$PWD\$ "
+    PS1='['"$KRA_OS_TAG"']  [${ORACLE_SID:-no_sid}] \u@\h:${PWD}\$ '
 else
-    # Single quotes around $PWD ensure ksh/sh dynamically evaluates current directory on each prompt
-    PS1="[$KRA_OS_TAG] ${USER_PROMPT}@${HOST_PROMPT}:"'$PWD'"$ "
+    PS1='['"$KRA_OS_TAG"']  [${ORACLE_SID:-no_sid}] $(whoami)@$(hostname -s 2>/dev/null || hostname):${PWD}$ '
 fi
 export PS1
 
-unset AWK_CMD HOST_PROMPT USER_PROMPT
-echo "Environment ($KRA_OS_TAG) loaded. Scripts dir: $KRA_DIR"
+unset AWK_CMD KRA_OS_SHORT KRA_OS_VER
+echo "KRAYNOV environment ($KRA_OS_TAG) loaded. Scripts dir: $KRA_DIR"
 
-
-
-# ==============================================================================
-# Author:      Alexey Kraynov
-# Repository:  https://github.com/AlexeyKraynov/unix_oracle_profile_and_scripts
-# Description: Cross-platform Oracle DBA environment loader and aliases
-# ==============================================================================
